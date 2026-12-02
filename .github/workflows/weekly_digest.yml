@@ -37,3 +37,12 @@ jobs:
       - name: Run paper digest agent
         working-directory: src
         run: python agent.py
+
+  # Keeps this scheduled workflow from being auto-disabled after 60 days
+  # of repo inactivity, without making any commits.
+  keepalive:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - uses: liskin/gh-workflow-keepalive@v1
